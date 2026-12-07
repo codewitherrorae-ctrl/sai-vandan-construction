@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Central company configuration including contact details, branding, registration, and operational notes.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "experienceYears": { "type": "number" },
+        "industry": { "type": "string", "maxLength": 150 },
+        "location": { "type": "string", "maxLength": 150 },
+        "contactPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "whatsappEnabled": { "type": "boolean" },
+        "email": { "type": "string", "maxLength": 150 },
+        "officeAddress": { "type": "string", "maxLength": 400 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "cin": { "type": "string", "maxLength": 60 },
+        "gstin": { "type": "string", "maxLength": 60 },
+        "socialLinks": { "type": "object" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "tagline", "contactPhone", "officeAddress", "published", "createdAt", "updatedAt"]
+    },
+    "HomepageSlide": {
+      "title": "HomepageSlide",
+      "description": "Cinematic fullscreen homepage carousel slide.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "slideNumber": { "type": "string", "maxLength": 10 },
+        "eyebrow": { "type": "string", "maxLength": 120 },
+        "headline": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 600 },
+        "highlightNote": { "type": "string", "maxLength": 300 },
+        "priceLabel": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "isConceptImage": { "type": "boolean" },
+        "primaryCtaLabel": { "type": "string", "maxLength": 80 },
+        "primaryCtaPath": { "type": "string", "maxLength": 200 },
+        "secondaryCtaLabel": { "type": "string", "maxLength": 80 },
+        "secondaryCtaPath": { "type": "string", "maxLength": 200 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "headline", "description", "imageUrl", "published", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Construction or interior service offering with packages, pricing, and FAQs.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "shortDescription": { "type": "string", "maxLength": 400 },
+        "detailedDescription": { "type": "string", "maxLength": 3000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "isConceptImage": { "type": "boolean" },
+        "offerings": { "type": "array" },
+        "benefits": { "type": "array" },
+        "pricingLabel": { "type": "string", "maxLength": 150 },
+        "faqs": { "type": "array" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "shortDescription", "detailedDescription", "order", "published", "createdAt", "updatedAt"]
+    },
+    "MaterialItem": {
+      "title": "MaterialItem",
+      "description": "Approved construction material catalogue entry.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "brand": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Cement", "Steel", "Bricks", "Other"] },
+        "gradeOrSize": { "type": "string", "maxLength": 160 },
+        "unit": { "type": "string", "maxLength": 60 },
+        "priceInr": { "type": "number" },
+        "priceDisplay": { "type": "string", "maxLength": 100 },
+        "qualityInfo": { "type": "string", "maxLength": 1000 },
+        "specifications": { "type": "array" },
+        "applications": { "type": "array" },
+        "imageUrls": { "type": "array" },
+        "isConceptImage": { "type": "boolean" },
+        "lastUpdatedLabel": { "type": "string", "maxLength": 60 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "brand", "category", "unit", "published", "createdAt", "updatedAt"]
+    },
+    "MaterialPriceEntry": {
+      "title": "MaterialPriceEntry",
+      "description": "Live material price table entry managed by the administrator.",
+      "type": "object",
+      "properties": {
+        "materialId": { "type": "string", "maxLength": 128 },
+        "materialName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "brand": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Cement", "Steel", "Bricks", "Other"] },
+        "gradeOrSize": { "type": "string", "maxLength": 160 },
+        "unit": { "type": "string", "maxLength": 60 },
+        "currentPriceInr": { "type": "number" },
+        "priceDisplay": { "type": "string", "maxLength": 100 },
+        "lastUpdatedLabel": { "type": "string", "maxLength": 60 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["materialName", "brand", "category", "unit", "published", "createdAt", "updatedAt"]
+    },
+    "ConstructionPackage": {
+      "title": "ConstructionPackage",
+      "description": "Construction and interior package tier with technical specifications.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Turnkey Residential", "Commercial", "Hostel", "Interior Designing", "Modular Kitchen", "False Ceiling"] },
+        "summary": { "type": "string", "maxLength": 500 },
+        "pricePerSqFtInr": { "type": "number" },
+        "priceDisplay": { "type": "string", "maxLength": 120 },
+        "cementBrand": { "type": "string", "maxLength": 150 },
+        "steelBrand": { "type": "string", "maxLength": 150 },
+        "brickQuality": { "type": "string", "maxLength": 150 },
+        "foundationSpecs": { "type": "string", "maxLength": 300 },
+        "flooring": { "type": "string", "maxLength": 300 },
+        "electricalWork": { "type": "string", "maxLength": 300 },
+        "plumbingWork": { "type": "string", "maxLength": 300 },
+        "doorsWindows": { "type": "string", "maxLength": 300 },
+        "bathroomFittings": { "type": "string", "maxLength": 300 },
+        "painting": { "type": "string", "maxLength": 300 },
+        "interiorInclusions": { "type": "string", "maxLength": 400 },
+        "estimatedTimeline": { "type": "string", "maxLength": 200 },
+        "inclusions": { "type": "array" },
+        "exclusions": { "type": "array" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "summary", "published", "createdAt", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Architectural project portfolio record (ongoing or completed).",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Residential Projects", "Commercial Projects", "Hostel Projects", "Interior Designing", "Modular Kitchens", "False Ceiling"] },
+        "completionStatus": { "type": "string", "enum": ["Ongoing", "Completed"] },
+        "location": { "type": "string", "maxLength": 150 },
+        "constructionArea": { "type": "string", "maxLength": 100 },
+        "duration": { "type": "string", "maxLength": 100 },
+        "projectType": { "type": "string", "maxLength": 120 },
+        "materialsUsed": { "type": "array" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "progressPercent": { "type": "number" },
+        "imageUrls": { "type": "array" },
+        "beforeImageUrl": { "type": "string", "maxLength": 1000 },
+        "afterImageUrl": { "type": "string", "maxLength": 1000 },
+        "isConceptImage": { "type": "boolean" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "category", "completionStatus", "published", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photo or video item in the architectural gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 100 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "isConceptImage": { "type": "boolean" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "mediaType", "mediaUrl", "published", "createdAt", "updatedAt"]
+    },
+    "CustomerEnquiry": {
+      "title": "CustomerEnquiry",
+      "description": "Private customer enquiry submitted through the contact or service forms.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 150 },
+        "projectLocation": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "requiredService": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "plotArea": { "type": "string", "maxLength": 80 },
+        "estimatedBudget": { "type": "string", "maxLength": 100 },
+        "preferredTimeline": { "type": "string", "maxLength": 100 },
+        "requirements": { "type": "string", "maxLength": 2000 },
+        "consentToContact": { "type": "boolean" },
+        "source": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["new", "contacted", "quoted", "archived"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "mobileNumber", "projectLocation", "requiredService", "consentToContact", "status", "createdAt", "updatedAt"]
+    },
+    "QuotationRequest": {
+      "title": "QuotationRequest",
+      "description": "Preliminary cost calculator submission or custom quotation request.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 150 },
+        "projectLocation": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "plotAreaSqFt": { "type": "number" },
+        "builtUpAreaSqFt": { "type": "number" },
+        "floors": { "type": "number" },
+        "constructionType": { "type": "string", "maxLength": 120 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "packageRatePerSqFt": { "type": "number" },
+        "includeInterior": { "type": "boolean" },
+        "includeModularKitchen": { "type": "boolean" },
+        "includeFalseCeiling": { "type": "boolean" },
+        "estimatedTotalInr": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "sent", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "mobileNumber", "projectLocation", "constructionType", "packageName", "status", "createdAt", "updatedAt"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Verified customer testimonial approved by the administrator.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "projectTitle": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "quote", "published", "createdAt", "updatedAt"]
+    },
+    "OfferItem": {
+      "title": "OfferItem",
+      "description": "Promotional offer or consultation announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 600 },
+        "validUntil": { "type": "string", "maxLength": 60 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaPath": { "type": "string", "maxLength": 200 },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "published", "createdAt", "updatedAt"]
+    },
+    "Administrator": {
+      "title": "Administrator",
+      "description": "Authorized administrator account keyed by verified email address.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "SeoSettings": {
+      "title": "SeoSettings",
+      "description": "Page-level and global SEO configuration.",
+      "type": "object",
+      "properties": {
+        "defaultTitle": { "type": "string", "maxLength": 120 },
+        "defaultDescription": { "type": "string", "maxLength": 320 },
+        "keywords": { "type": "string", "maxLength": 600 },
+        "canonicalBaseUrl": { "type": "string", "maxLength": 200 },
+        "ogImageUrl": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultTitle", "defaultDescription", "published", "createdAt", "updatedAt"]
+    },
+    "LegalDocument": {
+      "title": "LegalDocument",
+      "description": "Legal transparency document (remains unpublished draft until approved).",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "content", "published", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/businessSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Publicly readable business settings; admin-only writes."
+    },
+    "/homepageSlides/{slideId}": {
+      "schema": { "$ref": "#/entities/HomepageSlide" },
+      "description": "Published homepage carousel slides; admin-only writes."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Published construction and interior service pages; admin-only writes."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/MaterialItem" },
+      "description": "Published construction materials catalogue; admin-only writes."
+    },
+    "/materialPrices/{priceId}": {
+      "schema": { "$ref": "#/entities/MaterialPriceEntry" },
+      "description": "Published live material price list; admin-only writes."
+    },
+    "/constructionPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/ConstructionPackage" },
+      "description": "Published construction and interior packages; admin-only writes."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Published project portfolio items; admin-only writes."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Published photo and video gallery items; admin-only writes."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/CustomerEnquiry" },
+      "description": "Customer enquiries; public write-only creation with strict validation, admin-only read/update/delete."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/QuotationRequest" },
+      "description": "Customer quotation requests; public write-only creation with strict validation, admin-only read/update/delete."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Approved customer testimonials; admin-only writes."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/OfferItem" },
+      "description": "Published promotional offers; admin-only writes."
+    },
+    "/administrators/{adminEmail}": {
+      "schema": { "$ref": "#/entities/Administrator" },
+      "description": "Authorized administrator accounts keyed by verified email."
+    },
+    "/seoSettings/{seoId}": {
+      "schema": { "$ref": "#/entities/SeoSettings" },
+      "description": "Published SEO metadata settings; admin-only writes."
+    },
+    "/legalDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/LegalDocument" },
+      "description": "Legal transparency documents; drafts stay unpublished until admin approves."
+    }
+  }
+}
